@@ -38,30 +38,35 @@ pnpm start
 ## Editing the site
 
 All copy, links and metadata live in **`lib/site.ts`**, one file, no components to
-touch. The site renders About, How I work, Now and Contact from it.
+touch.
 
 ```ts
 export const site = {
   name: "Silas Alderwood",
   description: "...",
-  email: "", // leave empty to hide the email row in Contact
+  email: "", // leave empty to hide the email card in Contact
 };
 ```
 
-A "Selected work" section can be added between About and How I work once there
-are projects to show. The numbering of the sections is in `app/page.tsx`.
+- **Notes**: add an entry to `notes`. It gets a page at `/notes/<slug>`, a row on
+  the home page and a line in the sitemap.
+- **Work**: edit `projects`. Leave it empty to hide the section and its links.
+- **Changes to this site**: add a line to `changes`, newest last.
 
 ## Design
 
-- **Type**: Plus Jakarta Sans for text, Instrument Serif for the one italic
-  accent, JetBrains Mono for metadata labels.
+The page does what the copy says: things arrive loose and settle into place as you
+scroll.
+
+- **Type**: Plus Jakarta Sans for text, Instrument Serif for the one italic accent.
 - **Colour**: a single cobalt accent over warm paper in light mode and a cool
   near-black in dark mode. Both themes follow the operating system setting.
 - **Tokens**: colours and fonts are CSS custom properties in `app/globals.css`,
   exposed to Tailwind in `tailwind.config.ts`.
-- **Motion**: the hero arrives word by word, the section rules draw themselves as
-  you reach them, and the header tracks how far down the page you are. Transform
-  and opacity only, and all of it is off under `prefers-reduced-motion`.
+- **Motion**: `ScrollScenes` reads the scroll position once per frame and writes
+  `--p`, from 0 (loose) to 1 (settled), on every `[data-scene]`. The CSS in
+  `app/globals.css` does the rest. `--p` is 1 by default, so sections are complete
+  without JavaScript, and under `prefers-reduced-motion` nothing moves or pins.
 
 ## Google Analytics Setup
 
@@ -98,19 +103,26 @@ trackEvent('custom_event', {
 
 ```
 ├── app/
-│   ├── layout.tsx        # Root layout: fonts, metadata, analytics
-│   ├── page.tsx          # Home page
-│   ├── globals.css       # Design tokens and base styles
+│   ├── layout.tsx        # Root layout: fonts, metadata, header, footer, analytics
+│   ├── page.tsx          # Home page, one component per section
+│   ├── notes/[slug]/     # A page for each note
+│   ├── not-found.tsx     # 404
+│   ├── globals.css       # Design tokens, base styles and scroll scenes
 │   ├── opengraph-image.tsx # Social card
 │   ├── robots.ts         # robots.txt
 │   └── sitemap.ts        # sitemap.xml
 ├── components/
-│   ├── SiteHeader.tsx    # Sticky header with mobile menu
+│   ├── ScrollScenes.tsx  # Drives every scroll animation
+│   ├── HeroName.tsx      # The name whose letters lock into place
+│   ├── PrincipleFigure.tsx # Drawings on the How I work cards
+│   ├── SiteHeader.tsx    # Sticky header
+│   ├── SectionTabs.tsx   # Bottom navigation on phones
 │   ├── SiteFooter.tsx
-│   ├── Reveal.tsx        # Scroll reveal wrapper
 │   ├── LocalTime.tsx     # Clock in the site's timezone
-│   └── SocialLink.tsx    # Tracked social link row
-├── hooks/useAnalytics.ts
+│   └── SocialLinkCard.tsx # Tracked social link
+├── hooks/
+│   ├── useActiveSection.ts # Which section is being read
+│   └── useAnalytics.ts
 ├── lib/
 │   ├── site.ts           # All site content
 │   └── analytics.ts      # Google Analytics helpers

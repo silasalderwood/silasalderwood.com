@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { LocalTime } from "@/components/LocalTime";
 import { site } from "@/lib/site";
 
@@ -5,23 +6,17 @@ export function SiteFooter() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-line">
-      <div className="container-page flex flex-col gap-6 py-10 sm:flex-row sm:items-center sm:justify-between">
-        <p className="label">
-          © {year} {site.name}
-        </p>
-        <p className="label">
-          {site.location} <span className="mx-2 text-line-strong">/</span>{" "}
-          <LocalTime withCity={false} />
-        </p>
-        <p className="label">
-          Built with Next.js &amp; Tailwind{" "}
-          <span className="mx-2 text-line-strong">/</span>
-          <a href="#top" className="link-wipe hover:text-ink">
-            Top ↑
-          </a>
-        </p>
-      </div>
+    <footer className="container-page flex flex-wrap items-center justify-between gap-x-7 gap-y-1 py-5 text-[0.9375rem] text-ink-soft">
+      <span>
+        © {year} {site.name}
+      </span>
+      <span>
+        {site.location}, <LocalTime />
+      </span>
+      <span>Built with Next.js &amp; Tailwind</span>
+      <Link href="/#top" className="inline-flex min-h-11 items-center hover:text-ink">
+        Back to top
+      </Link>
     </footer>
   );
 }

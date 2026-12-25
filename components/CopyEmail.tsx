@@ -3,7 +3,7 @@
 import { useState } from "react";
 
 /**
- * Copies an email address to the clipboard. Only rendered when an address is set.
+ * Email card with a copy button. Only rendered when an address is set.
  */
 export function CopyEmail({ email }: { email: string }) {
   const [copied, setCopied] = useState(false);
@@ -19,21 +19,24 @@ export function CopyEmail({ email }: { email: string }) {
   };
 
   return (
-    <span className="inline-flex items-baseline gap-3">
-      <a
-        href={`mailto:${email}`}
-        className="link-wipe text-lg text-ink transition-colors duration-300 hover:text-accent sm:text-xl"
-      >
-        {email}
-      </a>
+    <div className="contact-card">
+      <span>
+        <a
+          href={`mailto:${email}`}
+          className="block text-[1.3125rem] font-semibold leading-tight tracking-[-0.02em] [overflow-wrap:anywhere]"
+        >
+          {email}
+        </a>
+        <span className="mt-1 block text-[0.9375rem]">Email</span>
+      </span>
       <button
         type="button"
         onClick={copy}
-        className="label cursor-pointer transition-colors duration-300 hover:text-accent"
+        className="min-h-11 rounded-lg border border-current px-4"
         aria-live="polite"
       >
         {copied ? "Copied" : "Copy"}
       </button>
-    </span>
+    </div>
   );
 }
