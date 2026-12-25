@@ -12,7 +12,6 @@ export const site = {
   locale: "en",
   location: "Zug, Switzerland",
   timezone: "Europe/Zurich",
-  coordinates: "47.17° N · 8.52° E",
   tagline: { lead: "Architecting immutable systems.", aside: "Probably nothing." },
   intro:
     "I build software that does not change under you, and the plumbing that keeps it standing. Currently at Forgevine, working from Zug, Switzerland.",

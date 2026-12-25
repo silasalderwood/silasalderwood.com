@@ -8,15 +8,15 @@ import { trackEvent } from "@/lib/analytics";
  * Keeps the existing Google Analytics engagement tracking alive now that the
  * page itself is a server component.
  */
-export function EngagementTracker() {
+export function EngagementTracker({ contentType }: { contentType: "homepage" | "note" }) {
   usePageEngagement();
 
   useEffect(() => {
     trackEvent("content_view", {
       event_category: "engagement",
-      content_type: "homepage",
+      content_type: contentType,
     });
-  }, []);
+  }, [contentType]);
 
   return null;
 }
